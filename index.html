@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <meta name="description" content="Eight clues. One word at the center of it all. Play Orbit, the daily word puzzle.">
+  <title>Orbit — a daily word puzzle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Orbit home"><span class="brand-mark">◎</span> ORBIT<span class="brand-period">.</span></a>
+    <div class="top-meta"><span class="live-dot"></span> THE DAILY WORD GAME <span class="top-divider">/</span> NO. <span id="puzzle-number">001</span></div>
+    <button class="icon-button" id="how-button" aria-label="How to play" title="How to play">?</button>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="date-line" id="today-date">MONDAY, JANUARY 1</div>
+      <h1>Find the word<br>at the <em>center</em> of it all.</h1>
+      <p class="intro-copy">Eight clues orbit one hidden word. They all connect.<br>Some just take a little longer to see.</p>
+    </section>
+    <section class="game-layout" aria-label="Daily puzzle">
+      <div class="orbit-panel">
+        <div class="panel-heading"><span>THE ORBIT</span><span class="panel-note"><i class="mini-dot"></i> <span id="revealed-count">0</span> / 8 CLUES</span></div>
+        <div class="orbit-stage" id="orbit-stage" aria-live="polite">
+          <div class="orbit-ring ring-outer"></div><div class="orbit-ring ring-middle"></div><div class="orbit-ring ring-inner"></div>
+          <div class="orbit-core"><div class="core-star">✳</div><div class="core-label" id="core-label">YOUR<br>GUESS</div></div>
+          <div id="satellites" class="satellites"></div>
+          <div id="empty-state" class="empty-state">REVEAL YOUR FIRST CLUE<br>TO BEGIN THE ORBIT</div>
+        </div>
+        <div class="orbit-legend"><span><i class="legend-dot clue-dot"></i> SATELLITE CLUE</span><span><i class="legend-dot center-dot"></i> HIDDEN WORD</span></div>
+      </div>
+      <div class="play-panel">
+        <div class="panel-heading"><span>YOUR MISSION</span><span class="streak"><span>✦</span> <b id="streak">0</b> DAY STREAK</span></div>
+        <div class="score-strip"><div><span class="score-label">POTENTIAL POINTS</span><strong id="potential">100</strong></div><div class="score-rule">✳ <span>Halves with each clue</span></div></div>
+        <div class="clue-area"><div class="section-label"><span>CLUES</span><span>IN ORDER OF REVEAL</span></div><ol id="clue-list" class="clue-list"></ol>
+          <button id="reveal-button" class="reveal-button"><span class="plus">+</span><span>REVEAL NEXT CLUE</span><span class="keyboard-hint">ENTER ↗</span></button>
+        </div>
+        <form id="guess-form" class="guess-area"><label class="section-label" for="guess-input"><span>YOUR GUESS</span><span>ONE WORD</span></label><div class="guess-row"><input id="guess-input" autocomplete="off" autocapitalize="characters" placeholder="Type a word…" maxlength="30" aria-label="Your guess"><button type="submit" class="guess-button">GUESS <span>↗</span></button></div><div id="feedback" class="feedback" aria-live="polite">A guess now earns <b id="live-points">100</b> points.</div></form>
+      </div>
+    </section>
+    <section id="result-panel" class="result-panel hidden" aria-live="polite"></section>
+    <footer><span>ONE WORD. EIGHT ORBITS.</span><span>MADE FOR THE CURIOUS <span class="footer-star">✳</span></span></footer>
+  </main>
+  <dialog id="how-dialog"><button class="dialog-close" aria-label="Close">×</button><div class="date-line">HOW TO PLAY</div><h2>One word.<br>Eight ways in.</h2><p>Each clue points to the same hidden word. Some are obvious; some are delightfully sideways. Guess whenever you think you know it.</p><p>Your score starts at 100 and halves with every clue revealed. After the answer is shown, pick the clue you think was the red herring for a 50 point bonus.</p><p class="dialog-foot">One puzzle each day. Your progress stays on this device.</p></dialog>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
