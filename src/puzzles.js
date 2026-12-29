@@ -20,7 +20,3 @@ function puzzleForDate(date = new Date(), selectedIndex = null) {
 
 
 
-<<<<<<< HEAD
-=======
-
->>>>>>> a1b4ba4951c8754cb8660e86b60d134a11e67f38
