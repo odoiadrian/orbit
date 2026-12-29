@@ -1,4 +1,4 @@
-export const puzzles = [
+const puzzles = [
   { answer: "BARK", clues: ["Dog", "Tree", "Sailor", "Baseball", "Cough", "Outside", "Loud", "Seal"], redHerring: 7 },
   { answer: "SPRING", clues: ["Coil", "April", "Water", "Jump", "Mattress", "Season", "Fountain", "Roll"], redHerring: 2 },
   { answer: "CRANE", clues: ["Bird", "Machine", "Neck", "Harbor", "Game", "Lift", "Construction", "Beak"], redHerring: 4 },
@@ -8,9 +8,11 @@ export const puzzles = [
   { answer: "LIGHT", clues: ["Feather", "Day", "Switch", "Weight", "Bright", "Green", "Candle", "Easy"] , redHerring: 1 }
 ];
 
-export function puzzleForDate(date = new Date()) {
+function puzzleForDate(date = new Date()) {
   const utc = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
   const start = Date.UTC(2026, 0, 1);
   const day = Math.floor((utc - start) / 86400000);
   return { ...puzzles[((day % puzzles.length) + puzzles.length) % puzzles.length], number: Math.max(1, day + 1) };
 }
+
+
