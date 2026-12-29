@@ -53,3 +53,5 @@ $('#how-dialog').addEventListener('click',(event)=>{if(event.target===$('#how-di
 document.addEventListener('keydown',(event)=>{if(event.key==='Enter'&&document.activeElement!==$('#guess-input')&&!state.solved)$('#reveal-button').click();});
 render();
 
+
+
