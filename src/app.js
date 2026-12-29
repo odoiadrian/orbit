@@ -1,7 +1,8 @@
 const $ = (selector) => document.querySelector(selector);
-const puzzle = puzzleForDate();
+const requestedPuzzle = new URLSearchParams(location.search).get('puzzle');
+const puzzle = puzzleForDate(new Date(), requestedPuzzle === null ? null : Number(requestedPuzzle));
 const localDate = (date) => date.getFullYear() + '-' + String(date.getMonth()+1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0');
-const key = 'orbit:' + localDate(new Date());
+const key = 'orbit:' + localDate(new Date()) + ':' + puzzle.index;
 const saved = JSON.parse(localStorage.getItem(key) || 'null');
 const state = saved || { revealed: 0, solved: false, correct: false, redGuess: null, score: 0 };
 const positions = [[50,8],[82,24],[89,59],[69,84],[30,84],[10,57],[18,25],[50,50]];
@@ -46,7 +47,8 @@ function showResult() {
   result.querySelectorAll('.red-option').forEach(button=>button.addEventListener('click',()=>{state.redGuess=Number(button.dataset.index);if(state.redGuess===puzzle.redHerring)state.score+=50;save();render();}));
   $('#share-button').addEventListener('click', async()=>{const text=`ORBIT #${String(puzzle.number).padStart(3,'0')}\n${'🟢'.repeat(Math.max(1,Math.ceil(state.score/25)))} ${state.score} points\nCan you find the word at the center?`;try{await navigator.clipboard.writeText(text);$('#share-button').textContent='COPIED ✓';}catch{ $('#share-button').textContent=text; }});
 }
-$('#reveal-button').addEventListener('click',()=>{if(state.revealed<8&&!state.solved){state.revealed++;save();render();}});
+$('#new-puzzle-button').addEventListener('click',()=>{const next=(puzzle.index+1)%puzzles.length;localStorage.removeItem(key);location.href='?puzzle='+next;});
+$('#reveal-button').addEventListener('click',()=>{if(state.revealed>=8||state.solved)return;state.revealed++;const points=Math.floor(100/2**Math.max(0,state.revealed-1));$('#feedback').innerHTML='Clue '+state.revealed+': <b>'+puzzle.clues[state.revealed-1]+'</b>. Guess now for <b>'+points+'</b> points.';save();render();});
 $('#guess-form').addEventListener('submit',(event)=>{event.preventDefault();if(state.solved)return;const guess=$('#guess-input').value.trim().toUpperCase();if(!guess)return; if(guess===puzzle.answer){state.solved=true;state.correct=true;state.score=Math.floor(100/2**Math.max(0,state.revealed-1));state.revealed=Math.max(1,state.revealed);const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);const previous=localDate(yesterday);localStorage.setItem('orbit-streak',String(localStorage.getItem('orbit:last-play')===previous?Number(localStorage.getItem('orbit-streak')||0)+1:1));localStorage.setItem('orbit:last-play',localDate(new Date()));$('#feedback').textContent='That’s the word. Now find the red herring.';save();render();}else{$('#feedback').textContent='Not quite. Try another word or reveal a clue.';$('#guess-input').classList.add('shake');setTimeout(()=>$('#guess-input').classList.remove('shake'),350);}});
 $('#how-button').addEventListener('click',()=>$('#how-dialog').showModal());
 $('.dialog-close').addEventListener('click',()=>$('#how-dialog').close());
