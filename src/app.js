@@ -1,6 +1,7 @@
 const $ = (selector) => document.querySelector(selector);
-const puzzle = (await import('./puzzles.js')).puzzleForDate();
-const key = `orbit:${new Date().toLocaleDateString('en-CA')}`;
+const puzzle = puzzleForDate();
+const localDate = (date) => date.getFullYear() + '-' + String(date.getMonth()+1).padStart(2,'0') + '-' + String(date.getDate()).padStart(2,'0');
+const key = 'orbit:' + localDate(new Date());
 const saved = JSON.parse(localStorage.getItem(key) || 'null');
 const state = saved || { revealed: 0, solved: false, correct: false, redGuess: null, score: 0 };
 const positions = [[50,8],[82,24],[89,59],[69,84],[30,84],[10,57],[18,25],[50,50]];
@@ -52,6 +53,8 @@ $('.dialog-close').addEventListener('click',()=>$('#how-dialog').close());
 $('#how-dialog').addEventListener('click',(event)=>{if(event.target===$('#how-dialog'))$('#how-dialog').close();});
 document.addEventListener('keydown',(event)=>{if(event.key==='Enter'&&document.activeElement!==$('#guess-input')&&!state.solved)$('#reveal-button').click();});
 render();
+
+
 
 
 
